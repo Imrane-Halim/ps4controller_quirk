@@ -1,0 +1,3 @@
+# Prevent clone DualShock 4 (054c:09cc) broken USB audio interfaces from crashing xhci_hcd.
+# Only matches USB Audio Class (bInterfaceClass == 01); gamepad HID (class 03) is untouched.
+ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_interface", ATTRS{idVendor}=="054c", ATTRS{idProduct}=="09cc", ATTR{bInterfaceClass}=="01", ENV{PULSE_IGNORE}="1", ENV{ACP_IGNORE}="1", RUN+="/bin/sh -c 'if [ -e /sys/bus/usb/drivers/snd-usb-audio/%k ]; then echo -n %k > /sys/bus/usb/drivers/snd-usb-audio/unbind; fi'"
